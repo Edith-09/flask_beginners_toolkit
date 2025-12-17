@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Toolkit</title>
+</head>
+<body>
+    <h1>
+        {% if name %}
+            Hello, {{ name }}!
+        {% else %}
+            Welcome to Flask Toolkit
+        {% endif %}
+    </h1>
+
+    <button onclick="fetchMessage()">Click me</button>
+    <p id="msg"></p>
+
+    <script>
+        async function fetchMessage() {
+            const response = await fetch('/hello');
+            const data = await response.json();
+            document.getElementById('msg').innerText = data.message;
+        }
+    </script>
+</body>
+</html>
